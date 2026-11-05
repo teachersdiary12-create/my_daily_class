@@ -8,6 +8,13 @@
       "when": 1793861690740,
       "tag": "0000_import_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793862845414,
+      "tag": "0001_chapter_tools_code_by_default",
+      "breakpoints": true
     }
   ]
 }
