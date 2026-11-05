@@ -27,7 +27,7 @@ export type Database = {
         }
         Insert: {
           chapter_key: string
-          code?: never
+          code?: number
           created_at?: string
           created_by?: string | null
           data: Json
@@ -37,7 +37,7 @@ export type Database = {
         }
         Update: {
           chapter_key?: string
-          code?: never
+          code?: number
           created_at?: string
           created_by?: string | null
           data?: Json
