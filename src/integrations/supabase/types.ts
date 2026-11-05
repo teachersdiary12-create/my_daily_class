@@ -14,16 +14,136 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      chapter_tools: {
+        Row: {
+          chapter_key: string
+          code: number
+          created_at: string
+          created_by: string | null
+          data: Json
+          id: string
+          published: boolean
+          updated_at: string
+        }
+        Insert: {
+          chapter_key: string
+          code?: never
+          created_at?: string
+          created_by?: string | null
+          data: Json
+          id?: string
+          published?: boolean
+          updated_at?: string
+        }
+        Update: {
+          chapter_key?: string
+          code?: never
+          created_at?: string
+          created_by?: string | null
+          data?: Json
+          id?: string
+          published?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          requested_role: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id: string
+          requested_role?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          requested_role?: string
+        }
+        Relationships: []
+      }
+      results: {
+        Row: {
+          created_at: string
+          graded_at: string | null
+          id: string
+          item_id: number
+          max: number
+          pending: boolean
+          response: Json | null
+          score: number | null
+          student_id: string
+          teacher_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          graded_at?: string | null
+          id?: string
+          item_id: number
+          max: number
+          pending?: boolean
+          response?: Json | null
+          score?: number | null
+          student_id: string
+          teacher_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          graded_at?: string | null
+          id?: string
+          item_id?: number
+          max?: number
+          pending?: boolean
+          response?: Json | null
+          score?: number | null
+          student_id?: string
+          teacher_id?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "teacher" | "student"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +270,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "teacher", "student"],
+    },
   },
 } as const
