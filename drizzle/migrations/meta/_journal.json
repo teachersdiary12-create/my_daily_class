@@ -15,6 +15,13 @@
       "when": 1793862845414,
       "tag": "0001_chapter_tools_code_by_default",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794551654446,
+      "tag": "0002_create_lesson_slides",
+      "breakpoints": true
     }
   ]
 }

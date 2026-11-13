@@ -17,3 +17,4 @@
 - Game components shuffle options, so the item page renders games only after mount to avoid hydration mismatches.
 - Each extra chapter assessment has its own data file (e.g. src/lib/c2ch22-data.ts), routes (/ca2-22, /ca2-22-item/$itemId) and item ids offset by chapter (2201–2210) so results stay separate in the shared results table; reusable games live in src/components/play/games2.tsx.
 - Admin-pasted chapter assessments are JSON in the chapter_tools table (validated by src/lib/tool-schema.ts, rendered by ToolGame at /tool/$code); results item ids = 1_000_000+code*100+n so they never collide.
+- Period numbers + lesson titles per chapter live in src/lib/periods-data.json (generated from ALL_SUBJECT.csv, keyed by chapter key "c/s/k") and load lazily via src/lib/periods.ts to keep the main bundle small; per-period slides go in the `lesson_slides` table keyed by (chapter_key, period_index).

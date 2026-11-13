@@ -47,6 +47,36 @@ export type Database = {
         }
         Relationships: []
       }
+      lesson_slides: {
+        Row: {
+          chapter_key: string
+          created_at: string
+          id: string
+          period_index: number
+          published: boolean
+          slide_url: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          chapter_key: string
+          created_at?: string
+          id?: string
+          period_index: number
+          published?: boolean
+          slide_url: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          chapter_key?: string
+          created_at?: string
+          id?: string
+          period_index?: number
+          published?: boolean
+          slide_url?: string
+          uploaded_by?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

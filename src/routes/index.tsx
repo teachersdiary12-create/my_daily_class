@@ -4,13 +4,14 @@ import { UserBar } from "@/components/UserBar";
 import { toBn } from "@/lib/assessment-data";
 import { useEffect, useState } from "react";
 import { fetchToolKeys } from "@/lib/tools-db";
+import { loadPeriods, type Period } from "@/lib/periods";
 
-type Search = { c?: number | undefined; s?: number | undefined };
+type Search = { c?: number | undefined; s?: number | undefined; k?: number | undefined };
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): Search => {
-    const c = Number(s['c']), sub = Number(s['s']);
-    return { ...(Number.isInteger(c) ? { c } : {}), ...(Number.isInteger(sub) ? { s: sub } : {}) };
+    const c = Number(s['c']), sub = Number(s['s']), k = Number(s['k']);
+    return { ...(Number.isInteger(c) ? { c } : {}), ...(Number.isInteger(sub) ? { s: sub } : {}), ...(Number.isInteger(k) ? { k } : {}) };
   },
   head: () => ({
     meta: [
@@ -28,11 +29,18 @@ export const Route = createFileRoute("/")({
 const EMOJI = ["🌱", "🌿", "🌳", "🍎", "⭐"];
 
 function Browse() {
-  const { c, s } = Route.useSearch();
+  const { c, s, k: chIdx } = Route.useSearch();
   const cls = c !== undefined ? CURRICULUM[c] : undefined;
   const [db, setDb] = useState<Record<string, number>>({});
   useEffect(() => { fetchToolKeys().then(setDb); }, []);
   const subj = cls && s !== undefined ? cls.subjects[s] : undefined;
+  const chapter = subj && chIdx !== undefined ? subj.chapters[chIdx] : undefined;
+  const [periods, setPeriods] = useState<Period[] | null>(null);
+  useEffect(() => {
+    if (chapter === undefined) return;
+    setPeriods(null);
+    loadPeriods(`${c}/${s}/${chIdx}`).then(setPeriods);
+  }, [c, s, chIdx, chapter]);
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-10">
@@ -40,7 +48,10 @@ function Browse() {
       <nav className="flex flex-wrap items-center gap-2 text-base font-semibold">
         <Link to="/" search={{}} className="rounded-full bg-card px-3 py-1 shadow-pop">সব শ্রেণি</Link>
         {cls && <>›<Link to="/" search={{ c }} className="rounded-full bg-card px-3 py-1 shadow-pop">{cls.name} শ্রেণি</Link></>}
-        {subj && <>›<span className="rounded-full bg-primary px-3 py-1 text-primary-foreground shadow-pop">{subj.name}</span></>}
+        {subj && (chapter === undefined
+          ? <>›<span className="rounded-full bg-primary px-3 py-1 text-primary-foreground shadow-pop">{subj.name}</span></>
+          : <>›<Link to="/" search={{ c, s }} className="rounded-full bg-card px-3 py-1 shadow-pop">{subj.name}</Link></>)}
+        {chapter !== undefined && <>›<span className="rounded-full bg-primary px-3 py-1 text-primary-foreground shadow-pop">{chapter}</span></>}
       </nav>
 
       {!cls && (
@@ -71,11 +82,44 @@ function Browse() {
         </>
       )}
 
-      {cls && subj && (
+      {cls && subj && chapter === undefined && (
         <>
           <h1 className="text-3xl font-extrabold">{subj.name} — অধ্যায়</h1>
           <div className="grid gap-3 sm:grid-cols-2">
-            {subj.chapters.map((ch, k) => {
+            {subj.chapters.map((ch, k) => (
+              <div key={k} className="space-y-1">
+                {chapterTile(ch, k)}
+                <Link to="/" search={{ c, s, k }} className="block px-2 text-sm font-semibold text-primary underline-offset-2 hover:underline">📚 পিরিয়ড ও পাঠ দেখো</Link>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {chapter !== undefined && (
+        <>
+          <h1 className="text-3xl font-extrabold">{chapter} — পিরিয়ড</h1>
+          {periods === null ? <p className="text-muted-foreground">লোড হচ্ছে…</p> : periods.length === 0 ? (
+            <p className="text-muted-foreground">এই অধ্যায়ের পিরিয়ড এখনো যুক্ত হয়নি।</p>
+          ) : (
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {periods.map((p, i) => (
+                <li key={i} className="tile flex items-start gap-3 p-4">
+                  <span className="shrink-0 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">{p.label}</span>
+                  <span className="space-y-1">
+                    <span className="block font-semibold">{p.title}</span>
+                    {(p.tb || p.tg) && <span className="block text-xs text-muted-foreground">{[p.tb && `পাঠ্যবই: ${p.tb}`, p.tg && `শিক্ষক সহায়িকা: ${p.tg}`].filter(Boolean).join(" • ")}</span>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </>
+      )}
+    </main>
+  );
+
+  function chapterTile(ch: string, k: number) {
               const href = PLAYABLE[`${c}/${s}/${k}`];
               const code = db[`${c}/${s}/${k}`];
               if (!href && code) return (
@@ -95,10 +139,5 @@ function Browse() {
                   <span className="shrink-0 text-sm text-muted-foreground">শীঘ্রই আসছে</span>
                 </div>
               );
-            })}
-          </div>
-        </>
-      )}
-    </main>
-  );
+  }
 }
