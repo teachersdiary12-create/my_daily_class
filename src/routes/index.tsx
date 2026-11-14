@@ -26,6 +26,7 @@ export const Route = createFileRoute("/")({
   component: Browse,
 });
 
+const CARD_COLORS = ["var(--chart-1)", "var(--chart-4)", "var(--chart-2)", "var(--chart-5)", "var(--warning)"];
 const EMOJI = ["🌱", "🌿", "🌳", "🍎", "⭐"];
 
 function Browse() {
@@ -87,10 +88,10 @@ function Browse() {
           <h1 className="text-3xl font-extrabold">{subj.name} — অধ্যায়</h1>
           <div className="grid gap-3 sm:grid-cols-2">
             {subj.chapters.map((ch, k) => (
-              <div key={k} className="space-y-1">
-                {chapterTile(ch, k)}
-                <Link to="/" search={{ c, s, k }} className="block px-2 text-sm font-semibold text-primary underline-offset-2 hover:underline">📚 পিরিয়ড ও পাঠ দেখো</Link>
-              </div>
+              <Link key={k} to="/" search={{ c, s, k }} className="tile flex items-center justify-between gap-3 p-4" style={{ borderColor: CARD_COLORS[k % CARD_COLORS.length] }}>
+                <span className="font-semibold">{ch}</span>
+                <span className="shrink-0 text-sm font-semibold text-primary">📚 পিরিয়ড ও পাঠ ▶</span>
+              </Link>
             ))}
           </div>
         </>
@@ -102,18 +103,27 @@ function Browse() {
           {periods === null ? <p className="text-muted-foreground">লোড হচ্ছে…</p> : periods.length === 0 ? (
             <p className="text-muted-foreground">এই অধ্যায়ের পিরিয়ড এখনো যুক্ত হয়নি।</p>
           ) : (
-            <ol className="grid gap-3 sm:grid-cols-2">
-              {periods.map((p, i) => (
-                <li key={i} className="tile flex items-start gap-3 p-4">
-                  <span className="shrink-0 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">{p.label}</span>
+            <ol className="grid gap-4 sm:grid-cols-2">
+              {periods.map((p, i) => {
+                const col = CARD_COLORS[i % CARD_COLORS.length];
+                return (
+                <li key={i} className="tile animate-pop flex items-start gap-3 p-4" style={{ borderColor: col, background: `color-mix(in oklab, ${col} 14%, var(--card))` }}>
+                  <span className="shrink-0 rounded-full px-3 py-1 text-sm font-bold text-primary-foreground" style={{ background: col }}>{p.label}</span>
                   <span className="space-y-1">
-                    <span className="block font-semibold">{p.title}</span>
-                    {(p.tb || p.tg) && <span className="block text-xs text-muted-foreground">{[p.tb && `পাঠ্যবই: ${p.tb}`, p.tg && `শিক্ষক সহায়িকা: ${p.tg}`].filter(Boolean).join(" • ")}</span>}
+                    <span className="block font-display text-lg font-bold leading-snug">{p.title}</span>
+                    {(p.tb || p.tg) && <span className="block text-xs text-muted-foreground">{[p.tb && `📘 পাঠ্যবই: ${p.tb}`, p.tg && `📗 শিক্ষক সহায়িকা: ${p.tg}`].filter(Boolean).join(" • ")}</span>}
                   </span>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           )}
+          <section className="card-play space-y-3 border-accent p-6 text-center" style={{ background: "color-mix(in oklab, var(--accent) 30%, var(--card))" }}>
+            <div className="animate-bob text-5xl">🏆</div>
+            <h2 className="text-2xl font-extrabold">অধ্যায়ভিত্তিক মূল্যায়ন</h2>
+            <p className="text-muted-foreground">সব পাঠ শেষ? এবার নিজেকে যাচাই করো!</p>
+            <div className="mx-auto max-w-md">{chapterTile(chapter, chIdx!)}</div>
+          </section>
         </>
       )}
     </main>
