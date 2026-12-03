@@ -20,17 +20,18 @@ export type Database = {
           code: number
           created_at: string
           created_by: string | null
-          data: Json
+          data: NonNullable<Json>
           id: string
           published: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chapter_key: string
           code?: number
           created_at?: string
           created_by?: string | null
-          data: Json
+          data: NonNullable<Json>
           id?: string
           published?: boolean
           updated_at?: string
@@ -40,7 +41,7 @@ export type Database = {
           code?: number
           created_at?: string
           created_by?: string | null
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           published?: boolean
           updated_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           slide_url: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           chapter_key: string
           created_at?: string
@@ -85,6 +87,7 @@ export type Database = {
           id: string
           requested_role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -114,6 +117,7 @@ export type Database = {
           student_id: string
           teacher_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           graded_at?: string | null
@@ -146,6 +150,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
