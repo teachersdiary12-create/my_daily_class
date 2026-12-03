@@ -79,6 +79,40 @@ export type Database = {
         }
         Relationships: []
       }
+      period_lesson_content: {
+        Row: {
+          chapter_key: string
+          created_at: string
+          generated_by: string | null
+          id: string
+          lesson_plan: NonNullable<Json>
+          period_index: number
+          slides: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_key: string
+          created_at?: string
+          generated_by?: string | null
+          id?: string
+          lesson_plan: NonNullable<Json>
+          period_index: number
+          slides: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          chapter_key?: string
+          created_at?: string
+          generated_by?: string | null
+          id?: string
+          lesson_plan?: NonNullable<Json>
+          period_index?: number
+          slides?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

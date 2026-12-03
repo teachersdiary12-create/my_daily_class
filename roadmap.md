@@ -1,0 +1,3 @@
+- [x] Add secure storage for AI lesson plans and period slides.
+- [ ] Build staff-only Gemini lesson generation and saved-content display.
+- [ ] Connect Google AI Studio securely and verify the full teacher flow.
